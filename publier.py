@@ -21,7 +21,7 @@ now = datetime.now(timezone.utc)
 dates = [datetime.fromisoformat(v["publie_le"]) for v in P if v.get("publie_le")]
 dus = sorted((v for v in P if not v.get("publie_le") and datetime.fromisoformat(v["date"]) <= now), key=lambda v: v["date"])
 if not dus: print("Rien à publier maintenant."); sys.exit()
-if dates and now - max(dates) < timedelta(hours=2): print("Un Reel est déjà sorti il y a moins de 20 h : j'attends."); sys.exit()
+if dates and not dus[0].get("force") and now - max(dates) < timedelta(hours=2): print("Un Reel est déjà sorti il y a moins de 20 h : j'attends."); sys.exit()
 v = dus[0]; print("À publier :", v["titre"])
 
 uid = C["id"]
