@@ -1,0 +1,22 @@
+name: Publier Reels
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: reels
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u publier.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - run: |
+          git config user.name robot
+          git config user.email robot@users.noreply.github.com
+          git add planning.json
+          git diff --cached --quiet || (git commit -m "Reel publie" && git pull --rebase && git push)
