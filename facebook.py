@@ -24,7 +24,8 @@ P = json.load(open("planning.json", encoding="utf-8")); now = datetime.now(timez
 dates = [datetime.fromisoformat(v["fb_le"]) for v in P if v.get("fb_le")]
 att = sorted((v for v in P if v.get("publie_le") and not v.get("fb_le") and v.get("fb_essais", 0) < 3), key=lambda v: v["publie_le"])
 if not att: print("Rien à publier sur Facebook."); sys.exit()
-if dates and now - max(dates) < timedelta(hours=2): print("Facebook : dernière publication il y a moins de 2 h, j'attends."); sys.exit()
+att.sort(key=lambda v: (not v.get("force"), v["publie_le"]))
+if dates and not att[0].get("force") and now - max(dates) < timedelta(minutes=25): print("Facebook : dernière publication il y a moins de 25 min, j'attends."); sys.exit()
 v = att[0]; print("Facebook :", v["titre"])
 texte = v["legende"].replace("(lien en bio)", "").replace("mathexce.com ", "https://mathexce.com ").replace("#reels", "#reels #mathexcellence")
 if v.get("ia"): texte += "\n\nVoix générée avec l'IA."
