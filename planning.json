@@ -20,7 +20,9 @@
   "cover_url": "https://anasshimi.github.io/math-reels/v/reel_002.jpg",
   "force": true,
   "publie_le": "2026-12-31T00:03:07.388230+00:00",
-  "media_id": "18137982466763938"
+  "media_id": "18137982466763938",
+  "fb_le": "2026-12-31T15:00:02.758441+00:00",
+  "fb_id": "1206951452296867"
  },
  {
   "titre": "sin(x)/x = 1 ? Attention au piège ! ⚠️ | Limites 2ème Bac",
@@ -61,7 +63,9 @@
   "video_url": "https://anasshimi.github.io/math-reels/v/reel_006.mp4",
   "ia": true,
   "cover_url": "https://anasshimi.github.io/math-reels/v/reel_006.jpg",
-  "force": true
+  "force": true,
+  "publie_le": "2026-12-31T14:59:56.772282+00:00",
+  "media_id": "18193910803419980"
  },
  {
   "titre": "ln x + ln(x−2) = ln 3 : l'erreur qui coûte des points ! 😬 | 2ème Bac",
