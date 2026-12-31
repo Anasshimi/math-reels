@@ -29,6 +29,12 @@ if dates and not att[0].get("force") and now - max(dates) < timedelta(minutes=25
 v = att[0]; print("Facebook :", v["titre"])
 texte = v["legende"].replace("(lien en bio)", "").replace("mathexce.com ", "https://mathexce.com ").replace("#reels", "#reels #mathexcellence")
 if v.get("ia"): texte += "\n\nVoix générée avec l'IA."
+def couverture(vid):
+    try:
+        img = open("v/" + v["cover_url"].rsplit("/", 1)[1], "rb").read(); b = "limite7391"
+        corps = (f'--{b}\r\nContent-Disposition: form-data; name="is_preferred"\r\n\r\ntrue\r\n--{b}\r\nContent-Disposition: form-data; name="source"; filename="c.jpg"\r\nContent-Type: image/jpeg\r\n\r\n').encode() + img + f"\r\n--{b}--\r\n".encode()
+        urllib.request.urlopen(urllib.request.Request(f"{G}/{vid}/thumbnails", data=corps, headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "multipart/form-data; boundary=" + b}), timeout=120); print("Couverture Facebook : OK")
+    except Exception as e: print("Couverture Facebook impossible :", e, getattr(e, "read", lambda: b"")()[:300])
 def fin(vid):
     v["fb_le"], v["fb_id"] = datetime.now(timezone.utc).isoformat(), vid
     json.dump(P, open("planning.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); print("PUBLIÉ sur la Page Facebook")
@@ -49,7 +55,7 @@ try:
             if st.get("uploading_phase", {}).get("status") == "complete": break
             time.sleep(PAUSE)
         appel(f"{G}/{PAGE}/video_reels", "POST", upload_phase="finish", video_id=vid, video_state="PUBLISHED", description=texte)
-    fin(vid)
+    fin(vid); couverture(vid)
 except RuntimeError as e:
     v["fb_essais"] = v.get("fb_essais", 0) + 1
     json.dump(P, open("planning.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1); sys.exit(str(e))
